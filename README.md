@@ -1,13 +1,28 @@
 # Projet 4 · Comprendre et accélérer la diffusion
 
+**EMSI · École Marocaine des Sciences de l’Ingénieur** · Module IA générative visuelle · 2026 – 2027
+
+**Réalisé par** Adam El Jabri, Asmae Sadik et Lina Azougagh · **Encadré par** Pr. Mohammed El Hassouni
+
 > On construit un petit modèle de diffusion (U-Net compact) sur Fashion-MNIST, puis on réduit le nombre
-> d'étapes nécessaires pour générer une image : de **1000 pas (DDPM)** à **5–20 pas (DDIM, DPM-Solver++)**,
+> d’étapes nécessaires pour générer une image : de **1000 étapes (DDPM)** à **5–20 étapes (DDIM, DPM-Solver++)**,
 > en mesurant le compromis **vitesse / qualité / diversité**.
 
-📘 **Nouveau dans le projet ?** Lire d'abord [`EXPLICATIONS.md`](EXPLICATIONS.md) : ce qu'on a fait, avec quels outils et pourquoi.
-Le rapport est dans [`report/rapport.md`](report/rapport.md).
+**Résultat principal** : avec 10 étapes, DPM-Solver++ génère une image en 5,6 ms contre 552 ms pour DDPM,
+soit **99 fois plus vite pour la même qualité** (FID-classifieur 0,30 contre 0,27).
 
-Tout tourne sur **Google Colab (GPU T4 gratuit)**. Le pic de mémoire GPU est de l'ordre de 1 à 2 Go, bien sous la limite de 12 Go.
+### Livrables
+
+| Livrable | Fichier |
+|---|---|
+| Rapport (PDF) | [`report/Rapport_Projet4_Diffusion_EMSI.pdf`](report/Rapport_Projet4_Diffusion_EMSI.pdf) |
+| Rapport (Word) | [`report/Rapport_Projet4_Diffusion_EMSI.docx`](report/Rapport_Projet4_Diffusion_EMSI.docx) |
+| Présentation de soutenance | [`report/Soutenance_Projet4_Diffusion.pptx`](report/Soutenance_Projet4_Diffusion.pptx) · [avec notes (PDF)](report/Soutenance_avec_notes.pdf) |
+| Notebook complet (Colab) | [`PROJET_COMPLET_colab.ipynb`](PROJET_COMPLET_colab.ipynb) |
+| Démo interactive (Colab) | [`DEMO_colab.ipynb`](DEMO_colab.ipynb) |
+| Explications détaillées | [`EXPLICATIONS.md`](EXPLICATIONS.md) |
+
+Tout tourne sur **Google Colab (GPU T4 gratuit)** : l’entraînement prend 8,3 minutes et au plus 948 Mo de mémoire GPU, bien sous la limite de 12 Go.
 
 ---
 
@@ -21,7 +36,7 @@ Tout tourne sur **Google Colab (GPU T4 gratuit)**. Le pic de mémoire GPU est de
 Dans la première cellule de chaque notebook, mettre l'adresse du dépôt :
 
 ```python
-REPO_URL = "https://github.com/<votre-compte>/diffusion-fashion.git"
+REPO_URL = "https://github.com/adamjabri03/diffusion-fashion.git"
 ```
 
 Les checkpoints et les résultats sont enregistrés sur **Google Drive** (`MyDrive/diffusion-fashion/`).
@@ -113,36 +128,23 @@ Mesures réelles sur Google Colab (GPU T4), 1 000 images générées par configu
 L'entraînement prend 8,3 minutes, avec au plus 948 Mo de mémoire GPU. Le classifieur de référence reconnaît 99,1 % des images de test.
 
 Restent à exécuter : la vérification de la copie des données, la comparaison des calendriers de bruit et la guidance au-delà de 2
-(notebook 04, sections 4 et 5). Voir `report/Rapport_Projet4_Diffusion_EMSI.docx`, la présentation `report/Soutenance_Projet4_Diffusion.pptx` et `results/`.
+(notebook 04, sections 4 et 5).
 
----|---|---|---|---|---|
-| DDPM | 1000 | … | … | … | × 1 |
-| DDIM η=0 | 50 | … | … | … | … |
-| DDIM η=0 | 10 | … | … | … | … |
-| DPM-Solver++ | 10 | … | … | … | … |
-| Baseline gaussienne | – | – | … | … | – |
-
-Figures : `results/figures/04_pas_vs_qualite.png`, `04_pareto_vitesse_qualite.png`, `04_guidance.png`,
-`04_grilles_echantillonneurs.png`.
+Figures : `results/figures/04_pareto_vitesse_qualite.png`, `04_grilles_echantillonneurs.png`, `03_courbe_perte.png`.
 
 ---
 
-## Répartition du travail (exemple pour 3 à 4 personnes)
+## Équipe
 
-Créer une **issue GitHub** par tâche et l'assigner. Chaque membre commite avec des messages précis.
+| Membre | Présentation lors de la soutenance |
+|---|---|
+| Adam El Jabri | Introduction, données, principe de la diffusion, calendriers de bruit |
+| Asmae Sadik | Modèle, entraînement, échantillonneurs, guidance, métriques |
+| Lina Azougagh | Résultats, comparaison visuelle, limites et éthique, démo, conclusion |
 
-| Membre | Responsabilités | Fichiers |
-|---|---|---|
-| A | Données, processus direct, calendriers de bruit | `src/data.py`, `notebooks/01`, `data/` |
-| B | Modèle et entraînement (linéaire, cosinus, jeu complet) | `src/model.py`, `src/train.py`, `notebooks/03` |
-| C | Échantillonneurs et accélération (DDIM, DPM-Solver, guidance) | `src/diffusion.py`, `notebooks/04` |
-| D | Métriques, baselines, démo et vidéo | `src/evaluate.py`, `notebooks/02`, `demo/` |
-| Tous | Rapport, fiche du modèle, éthique, soutenance | `report/`, `docs/` |
+Encadrant : Pr. Mohammed El Hassouni.
 
-## Planning indicatif
-
-| Semaine | Objectif | Livrable |
-|---|---|---|
+---|---|---|
 | 1 | Dépôt, données, processus direct | `01_donnees`, figures des calendriers |
 | 2 | Classifieur de référence et baselines | `02_baseline`, tableau des baselines |
 | 3 | Entraînement du U-Net (linéaire) | `03`, courbe de perte, premiers échantillons |

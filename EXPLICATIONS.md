@@ -176,7 +176,7 @@ sont pas comparables aux FID publiés dans les articles.
 2. Exécution → Modifier le type d'exécution → **GPU T4**.
 3. Exécution → **Tout exécuter** et accepter l'accès à Google Drive.
 4. Durée : environ 1 h à 1 h 30. Les résultats arrivent dans `MyDrive/diffusion-fashion/results/`.
-5. Copier `results/` dans le dépôt GitHub et compléter les « [À COMPLÉTER] » du rapport.
+5. Les résultats obtenus sur Colab sont déjà dans `results/` et dans le rapport (`report/`).
 
 ---
 

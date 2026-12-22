@@ -20,8 +20,7 @@ pas représentatifs de la mode mondiale. Le modèle reproduit ces biais. La guid
 réduit la diversité et pousse vers un « prototype » de chaque classe (voir la figure guidance / diversité).
 
 ## 5. Coût environnemental
-Estimation à compléter : durée totale GPU (somme de `epoch_seconds` + évaluations) × puissance du T4 (≈ 70 W).
-Exemple : 2 h de T4 ≈ 0,14 kWh. Passer de 1000 à 20 pas divise le coût de génération par environ 50.
+Mesuré sur Colab : chaque entraînement a pris 8,3 minutes sur un GPU T4 (environ 70 W), soit environ 0,01 kWh. Le gain principal est à la génération : 10 étapes au lieu de 1000 font passer le temps par image de 552 ms à 5,6 ms, donc environ 100 fois moins de calcul.
 
 ## 6. Transparence
 Les images de la démo sont présentées comme **synthétiques**. Le code, les configurations et les résultats sont
