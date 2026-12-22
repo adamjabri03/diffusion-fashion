@@ -1,0 +1,4 @@
+method,steps,guidance,ms_per_image,fid_clf,precision,recall,class_acc,diversity,note
+ddim,50,0.0,13.9,1.95,0.88,0.82,0.20,3.82,
+ddim,50,1.0,14.0,0.60,0.88,0.86,0.96,1.18,
+ddim,50,2.0,27.910,0.254,0.844,0.736,1.000,0.744,repris du balayage des étapes

@@ -1,0 +1,10 @@
+# Déjà présents sur Colab (versions récentes) : torch, torchvision, numpy, scipy, pandas, matplotlib, pyyaml
+torch>=2.1
+torchvision>=0.16
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+tabulate
+gradio>=4.0

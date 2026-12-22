@@ -1,0 +1,4 @@
+méthode,fid_clf,precision,recall,class_acc,diversity
+Réel (entraînement) vs test,0.093,0.926,0.912,1.000,0.911
+Baseline gaussienne (ACP 50),2.529,0.776,0.647,0.953,1.201
+Bruit pur,59.384,0.000,0.000,0.200,0.829

@@ -1,0 +1,4 @@
+# Même expérience avec le calendrier cosinus (comparaison des calendriers de bruit)
+base: base.yaml
+diffusion:
+  schedule: cosine

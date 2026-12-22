@@ -1,0 +1,8 @@
+# Test rapide (2 minutes) pour vérifier que tout fonctionne
+base: base.yaml
+data:
+  max_per_class: 200
+train:
+  epochs: 2
+  save_every: 1
+  warmup_steps: 20

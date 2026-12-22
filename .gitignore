@@ -1,0 +1,17 @@
+# Données et modèles : jamais dans Git
+data_cache/
+*.pt
+*.pth
+*.ckpt
+runs/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# Divers
+.DS_Store
+*.zip
+gradio_cached_examples/
+flagged/
